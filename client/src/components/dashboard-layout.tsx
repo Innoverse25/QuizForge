@@ -43,10 +43,7 @@ export default function DashboardLayout({ children, title, subtitle, navigation 
 
   const roleSwitchMutation = useMutation({
     mutationFn: async (role: string) => {
-      return await apiRequest('/api/auth/switch-role', {
-        method: 'POST',
-        body: { role }
-      });
+      return await apiRequest('/api/auth/switch-role', 'POST', { role });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
