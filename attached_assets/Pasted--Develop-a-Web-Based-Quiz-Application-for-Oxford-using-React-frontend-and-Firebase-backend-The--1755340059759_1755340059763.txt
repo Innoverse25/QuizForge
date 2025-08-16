@@ -1,0 +1,155 @@
+"Develop a Web-Based Quiz Application for Oxford using React (frontend) and Firebase (backend). The app should operate on a B2B model where each school has its own question bank per subject also can access oxford question bank. The system must support four user roles: Super Admin (Oxford), Admin (School), Teacher, and Student....there should be a landing page ask to login to their respective dasboards
+
+🔐 Authentication & Access Rules
+
+Students and Teachers cannot sign up themselves.
+
+Only School Admins create accounts (email, password, role, grade/subject assignments).
+
+Account activation requires Super Admin approval.
+
+Use Firebase Authentication + Firestore to manage users and roles.
+
+After login, redirect users to role-specific dashboards: Super Admin → School overview, Admin → School dashboard, Teacher → Teacher dashboard, Student → Student dashboard.
+
+👑 Super Admin Dashboard (Oxford)
+
+Super Admin has full control across all schools. Features:
+
+Account Management
+
+View and manage all registered schools.
+
+Approve or reject account creation requests for new teacher/student accounts submitted by school admins.
+
+Activate/deactivate any user account (admin, teacher, or student).
+
+Analytics & Monitoring
+
+View active users (teachers/students) per school.
+
+Track quiz activity and performance trends across schools.
+
+Leaderboard summaries across schools.
+
+Monitor content creation and quiz generation activity.
+
+School Oversight
+
+Manage school profiles and settings.
+
+View and audit question banks created by schools.
+
+Oversee and enforce quality of quiz content.
+
+🏫 Admin Dashboard (School)
+
+User Management
+
+Create and manage login credentials for teachers and students.
+
+Assign teachers to specific subjects and students to specific grades.
+
+Content Management
+
+Create levels/grades, subjects, and books.
+
+View and approve questions submitted by teachers.
+
+Add approved questions into the school’s custom question bank (separate from Oxford’s global bank).
+
+Profile Management
+
+Update school admin profile details.
+
+👩‍🏫 Teacher Dashboard
+
+Question Creation
+
+Add questions manually or upload in bulk.
+
+Manual creation must support:
+
+Question types: MCQs, True/False, Fill in the Blank, Drag & Drop, Ranking/Ordering, Matching Pairs.
+
+Difficulty levels: Easy, Medium, Hard.
+
+SLO (Student Learning Outcome) tagging.
+
+Answer entry.
+
+Submit questions to Admin for approval.
+
+Quiz Generation
+
+Create quizzes with:
+
+Title, quiz type (Weekly, Monthly, Half-Yearly, Final Exam, Other).
+
+Select one/multiple question types.
+
+Choose difficulty distribution (section/random/overall).
+
+Option for marked or unmarked quizzes.
+
+Assign and schedule quizzes for students.
+
+View quiz progress (attempt count, average marks, individual student performance).
+
+Download quizzes with optional answer key in Word or PDF format.
+
+Additional Features
+
+View available books.
+
+View previously generated quizzes.
+
+Manage teacher profile.
+
+👨‍🎓 Student Dashboard
+
+Quiz Interaction
+
+Attempt assigned quizzes.
+
+Timed quizzes with countdown timer and auto-submit on timeout.
+
+Submit and view results.
+
+Self-Practice Quiz Generator (limited access)
+
+Can create practice quizzes but only with MCQs and True/False.
+
+All other question types are locked/disabled.
+
+Gamification
+
+Leaderboards (weekly, monthly, yearly).
+
+Badges and achievements for performance milestones.
+
+Profile
+
+View-only profile (cannot edit details except uploading a profile picture).
+
+📊 General Requirements
+
+Responsive, modern UI with a clean educational theme.
+
+Use Firestore to store user roles, assigned grades/subjects, books, questions, and quiz results.
+
+Role-based access:
+
+Super Admin → All schools.
+
+Admin → Their school only.
+
+Teacher → Their assigned subjects/classes.
+
+Student → Their grade quizzes only.
+
+Scalable multi-school architecture (isolate each school’s question bank).
+
+Allow data export (Word/PDF for quizzes, CSV for results).
+
+Implement secure role-based routes with Firebase Authentication.
