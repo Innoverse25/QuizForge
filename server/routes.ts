@@ -27,22 +27,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       
-      // Check if user is approved (for demo, we'll approve the first user as super_admin)
+      // Auto-approve users for demo purposes
       if (user && !user.isApproved) {
-        // Auto-approve first user as super_admin for demo
-        const userCount = await storage.getUserCount();
-        if (userCount === 1) {
-          await storage.updateUserApproval(userId, true, 'super_admin');
-          const updatedUser = await storage.getUser(userId);
-          return res.json(updatedUser);
-        }
-        return res.status(403).json({ message: "Account pending approval" });
+        await storage.updateUserApproval(userId, true);
+        const updatedUser = await storage.getUser(userId);
+        return res.json(updatedUser);
       }
       
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Role switching for demo purposes
+  app.post('/api/auth/switch-role', async (req: any, res) => {
+    try {
+      if (!req.isAuthenticated() || !req.user) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      const { role } = req.body;
+      const validRoles = ['super_admin', 'school_admin', 'teacher', 'student'];
+      
+      if (!validRoles.includes(role)) {
+        return res.status(400).json({ message: "Invalid role" });
+      }
+      
+      const userId = req.user.claims.sub;
+      await storage.updateUserApproval(userId, true, role);
+      const updatedUser = await storage.getUser(userId);
+      
+      res.json(updatedUser);
+    } catch (error) {
+      console.error("Error switching role:", error);
+      res.status(500).json({ message: "Failed to switch role" });
     }
   });
 

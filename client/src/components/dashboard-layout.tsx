@@ -3,6 +3,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { 
   GraduationCap, 
   LogOut, 
@@ -13,7 +16,8 @@ import {
   BookOpen,
   BarChart3,
   Settings,
-  HelpCircle
+  HelpCircle,
+  UserCheck
 } from "lucide-react";
 
 interface DashboardLayoutProps {
@@ -31,10 +35,24 @@ interface DashboardLayoutProps {
 export default function DashboardLayout({ children, title, subtitle, navigation }: DashboardLayoutProps) {
   const { user } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const queryClient = useQueryClient();
 
   const handleLogout = () => {
     window.location.href = "/api/logout";
   };
+
+  const roleSwitchMutation = useMutation({
+    mutationFn: async (role: string) => {
+      return await apiRequest('/api/auth/switch-role', {
+        method: 'POST',
+        body: { role }
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      window.location.reload(); // Refresh to show the new dashboard
+    }
+  });
 
   const getUserInitials = (firstName?: string, lastName?: string) => {
     if (!firstName && !lastName) return "U";
@@ -168,6 +186,25 @@ export default function DashboardLayout({ children, title, subtitle, navigation 
               </div>
             </div>
             <div className="flex items-center space-x-4">
+              {/* Role Switcher for Demo */}
+              <div className="flex items-center space-x-2">
+                <UserCheck size={16} className="text-gray-500" />
+                <Select 
+                  value={user?.role} 
+                  onValueChange={(role) => roleSwitchMutation.mutate(role)}
+                  disabled={roleSwitchMutation.isPending}
+                >
+                  <SelectTrigger className="w-40 h-8 text-xs" data-testid="select-role">
+                    <SelectValue placeholder="Switch role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="super_admin">Super Admin</SelectItem>
+                    <SelectItem value="school_admin">School Admin</SelectItem>
+                    <SelectItem value="teacher">Teacher</SelectItem>
+                    <SelectItem value="student">Student</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
               <Button variant="ghost" size="sm" data-testid="button-settings">
                 <Settings size={20} />
               </Button>
